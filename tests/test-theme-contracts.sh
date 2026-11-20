@@ -36,7 +36,7 @@ export LIVARA_FASTFETCH_CAT_PNG="$root/missing.png"
 export LIVARA_HYDRA_FRIEND_CODE=""
 export LIVARA_HYDRA_SCREENSHOT="$root/missing-screenshot.png"
 export LIVARA_SHELL_NAME="Livara"
-bash "$sync_script" dark >/dev/null
+bash "$sync_script" wallpaper >/dev/null
 [[ ! -e "$state_home/livara/theme/palette.light.json" ]]
 [[ -s "$state_home/livara/theme/browser/firefox.css" ]]
 grep -q -- '--livara-accent: #7bb7ff' "$state_home/livara/theme/browser/firefox.css"
@@ -80,47 +80,75 @@ grep -q '^Name: Livara$' "$config_home/xournalpp/palettes/livara.gpl"
 ! grep -Eiq '[[:space:]](Primary|Primary Container|Secondary|Tertiary|Error|Crust|Mantle)$' "$config_home/xournalpp/palettes/livara.gpl"
 awk 'NF >= 3 && $1 ~ /^[0-9]+$/ { key = $1 FS $2 FS $3; if (++seen[key] > 1) exit 1 }' "$config_home/xournalpp/palettes/livara.gpl"
 grep -q 'livara.gpl' "$config_home/xournalpp/settings.xml"
-grep -q 'backgroundTypeConfig=f1=#596575,af1=#0b0d12' "$config_home/xournalpp/settings.xml"
-grep -q 'backgroundColor=#000000' "$config_home/xournalpp/settings.xml"
+grep -q 'name="backgroundColor" value="4278190080"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="selectionBorderColor" value="4278190080"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="pageTemplate" value=' "$config_home/xournalpp/settings.xml"
 grep -q 'name="menubarVisible" value="false"' "$config_home/xournalpp/settings.xml"
 grep -q 'name="defaultViewModeAttributes" value="showToolbar,showSidebar"' "$config_home/xournalpp/settings.xml"
 ! grep -q 'name="defaultViewModeAttributes" value="showMenubar' "$config_home/xournalpp/settings.xml"
+
+# --- Xournal++ field-level merge: user edits preserved ----------------
+# settings.xml pre-exists with user edits to non-adapter properties.
+# The adapter must converge only adapter-owned properties (adding missing
+# ones when needed) and leave everything else untouched.
+cat > "$config_home/xournalpp/settings.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <property name="pressureSensitivity" value="false"/>
+  <property name="iconTheme" value="iconsColor"/>
+  <property name="autosaveEnabled" value="false"/>
+  <property name="showToolbar" value="false"/>
+  <property name="colorPalette" value="/old/palette.gpl"/>
+  <property name="backgroundColor" value="0"/>
+  <property name="selectionBorderColor" value="0"/>
+  <property name="themeVariant" value="forceLight"/>
+  <property name="pageTemplate" value="xoj/template&#10;old&#10;"/>
+  <property name="defaultViewModeAttributes" value="showMenubar"/>
+</settings>
+EOF
+bash "$sync_script" wallpaper >/dev/null
+# Non-adapter-owned properties preserved
+grep -q 'name="pressureSensitivity" value="false"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="iconTheme" value="iconsColor"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="autosaveEnabled" value="false"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="showToolbar" value="false"' "$config_home/xournalpp/settings.xml"
+# Adapter-owned properties converged (added or replaced)
+grep -q 'name="menubarVisible" value="false"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="themeVariant" value="useSystem"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="defaultViewModeAttributes" value="showToolbar,showSidebar"' "$config_home/xournalpp/settings.xml"
+grep -q 'livara.gpl' "$config_home/xournalpp/settings.xml"
 [[ ! -e "$config_home/Hydra/themes/Livara-local/theme.css" ]]
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-local/theme.css" ]]
 grep -q 'Settings > Appearance' "$state_home/livara/theme/hydra-export/themes/Livara-local/README.txt"
-if bash "$sync_script" light >/dev/null 2>&1; then
-  echo 'light mode unexpectedly accepted' >&2
-  exit 1
-fi
 grep -q 'gtk-application-prefer-dark-theme=true' "$config_home/gtk-3.0/settings.ini"
-printf '%s\n' 'dark-only contract passed'
+printf '%s\n' 'variant-agnostic theme contract passed'
 ! jq -e '.applications[] | select(.name == "Hydra Launcher" and .submissionReady == true)' "$state_home/livara/theme/applied-applications.json" >/dev/null
 printf '%s\n' 'local contract passed'
 export LIVARA_HYDRA_FRIEND_CODE="ABC123"
 export LIVARA_HYDRA_SCREENSHOT="$root/screenshot.png"
 printf '%s\n' 'screenshot' > "$LIVARA_HYDRA_SCREENSHOT"
-bash "$sync_script" dark >/dev/null
+bash "$sync_script" wallpaper >/dev/null
 [[ ! -e "$config_home/Hydra/themes/Livara-ABC123/theme.css" ]]
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/theme.css" ]]
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/README.txt" ]]
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/screenshot.png" ]]
 jq -e '.applications[] | select(.name == "Hydra Launcher" and .submissionReady == true and .generated == true)' "$state_home/livara/theme/applied-applications.json" >/dev/null
-grep -q 'name="backgroundColor" value="4278914322"' "$config_home/xournalpp/settings.xml"
-grep -q 'name="selectionBorderColor" value="4286298111"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="backgroundColor" value="0"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="selectionBorderColor" value="0"' "$config_home/xournalpp/settings.xml"
 [[ "$(grep -c 'name="colorPalette"' "$config_home/xournalpp/settings.xml")" == 1 ]]
 printf '%s\n' 'submission contract passed'
 settings_before="$(sha256sum "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/theme.css" | cut -d' ' -f1)"
-bash "$sync_script" dark >/dev/null
+bash "$sync_script" wallpaper >/dev/null
 settings_after="$(sha256sum "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/theme.css" | cut -d' ' -f1)"
 [[ "$settings_before" == "$settings_after" ]]
 printf '%s\n' 'idempotence contract passed'
-bash "$sync_script" dark >/dev/null
+bash "$sync_script" wallpaper >/dev/null
 printf '%s\n' 'multi-root and removed adapter contracts passed'
-env -u XDG_DATA_HOME bash "$sync_script" dark >/dev/null
+env -u XDG_DATA_HOME bash "$sync_script" wallpaper >/dev/null
 printf '%s\n' 'xdg fallback contract passed'
 before_invalid="$(sha256sum "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/theme.css" "$config_home/vesktop/themes/livara-midnight.theme.css")"
-printf '%s\n' '{"base":"not-a-color","blue":"#123"}' > "$state_home/livara/theme/palette.dark.json"
-if bash "$sync_script" dark >/dev/null 2>&1; then
+printf '%s\n' '{"base":"not-a-color","blue":"#123"}' > "$state_home/livara/theme/palette.wallpaper.json"
+if bash "$sync_script" wallpaper >/dev/null 2>&1; then
   echo 'invalid canonical palette was accepted' >&2
   exit 1
 fi

@@ -792,22 +792,13 @@ CFG
       fi
       mv -f "$palette_tmp" "$palette"
 
-      local canvas_color grid_color selection_color canvas_argb selection_argb
-      canvas_color="$(json_color xournal_canvas mantle)"
-      grid_color="$(json_color xournal_grid overlay0)"
-      selection_color="$(json_color xournal_selection blue)"
-      canvas_argb="$(hex_to_argb_decimal "$canvas_color")"
-      selection_argb="$(hex_to_argb_decimal "$selection_color")"
       local settings="$root/settings.xml"
       if [[ ! -e "$settings" ]]; then
         write_atomic "$settings" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <settings>
   <property name="colorPalette" value="$palette"/>
-  <property name="backgroundColor" value="$canvas_argb"/>
-  <property name="selectionBorderColor" value="$selection_argb"/>
   <property name="themeVariant" value="useSystem"/>
-  <property name="pageTemplate" value="xoj/template&#10;backgroundType=graph&#10;backgroundTypeConfig=f1=$grid_color,af1=$canvas_color&#10;backgroundColor=$canvas_color&#10;"/>
   <property name="menubarVisible" value="false"/>
   <property name="defaultViewModeAttributes" value="showToolbar,showSidebar"/>
 </settings>
@@ -826,12 +817,18 @@ EOF
         { print }
       ' "$settings" > "$settings_tmp"
       sed -i \
-        -e 's|<property name="backgroundColor" value="[^"]*"/>|<property name="backgroundColor" value="'"$canvas_argb"'"/>|' \
-        -e 's|<property name="selectionBorderColor" value="[^"]*"/>|<property name="selectionBorderColor" value="'"$selection_argb"'"/>|' \
-        -e 's|backgroundTypeConfig=f1=#[0-9A-Fa-f]\{6\},af1=#[0-9A-Fa-f]\{6\}|backgroundTypeConfig=f1='"$grid_color"',af1='"$canvas_color"'|' \
         -e 's|<property name="menubarVisible" value="[^"]*"/>|<property name="menubarVisible" value="false"/>|' \
         -e 's|<property name="defaultViewModeAttributes" value="[^"]*"/>|<property name="defaultViewModeAttributes" value="showToolbar,showSidebar"/>|' \
+        -e 's|<property name="themeVariant" value="[^"]*"/>|<property name="themeVariant" value="useSystem"/>|' \
         "$settings_tmp"
+      # Field-level merge: add adapter-owned UI properties that are absent,
+      # never replacing the whole settings.xml on every activation.
+      if ! grep -q 'name="menubarVisible"' "$settings_tmp"; then
+        sed -i '/<\/settings>/i\  <property name="menubarVisible" value="false"/>' "$settings_tmp"
+      fi
+      if ! grep -q 'name="themeVariant"' "$settings_tmp"; then
+        sed -i '/<\/settings>/i\  <property name="themeVariant" value="useSystem"/>' "$settings_tmp"
+      fi
       mv -f "$settings_tmp" "$settings"
     }
 
