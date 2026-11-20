@@ -28,11 +28,9 @@ set -Eeuo pipefail
     HYDRA_THEME_EXPORT_DIR="$THEME_DIR/hydra-export/themes/$HYDRA_THEME_ID"
     HYDRA_SCREENSHOT_SOURCE="${LIVARA_HYDRA_SCREENSHOT:-}"
     HYDRA_SCREENSHOT="$HYDRA_THEME_DIR/screenshot.png"
-    if [[ "${1:-dark}" != dark ]]; then
-      printf 'Livara supports only the dark palette variant\n' >&2
-      exit 2
-    fi
-    PALETTE_VARIANT=dark
+    # Arbitrary wallpaper-derived variants are accepted by name; the bridge
+    # already guards the variant name against path escape.
+    PALETTE_VARIANT="${1:-wallpaper}"
     PALETTE_FILE="$THEME_DIR/palette.$PALETTE_VARIANT.json"
     BTOP_CONFIG="$XDG_CONFIG_HOME/btop/btop.conf"
     BTOP_THEME="$XDG_CONFIG_HOME/btop/themes/Livara.theme"

@@ -36,8 +36,8 @@ let
         exit 0
       fi
 
-      LIVARA_LOCK_HELD=1 LIVARA_LOCK_FILE="$lock_file" LIVARA_PALETTE_VARIANT=dark sync-ambxst-palette
-      LIVARA_LOCK_HELD=1 LIVARA_LOCK_FILE="$lock_file" sync-livara-themes dark
+      LIVARA_LOCK_HELD=1 LIVARA_LOCK_FILE="$lock_file" sync-ambxst-palette
+      LIVARA_LOCK_HELD=1 LIVARA_LOCK_FILE="$lock_file" sync-livara-themes wallpaper
     '';
   };
 
@@ -121,7 +121,6 @@ in
     LIVARA_THEME_ROOT="${themeRoot}" \
     LIVARA_DEFAULT_PALETTE="${themeRoot}/bootstrap.json" \
     LIVARA_REQUIRE_AMBXST=0 \
-    LIVARA_PALETTE_VARIANT=dark \
     $DRY_RUN_CMD "${syncAllThemes}/bin/sync-all-livara-themes" || true
   '';
 

@@ -21,20 +21,20 @@ JSON
 mkdir -p "$LIVARA_THEME_ROOT/wezterm"
 printf '%s\n' legacy > "$LIVARA_THEME_ROOT/wezterm/Ambxst.toml"
 bash "$bridge"
-test "$(jq -r .blue "$LIVARA_THEME_ROOT/palette.dark.json")" = '#ff5577'
+test "$(jq -r .blue "$LIVARA_THEME_ROOT/palette.wallpaper.json")" = '#ff5577'
 test "$(jq -r .base "$LIVARA_THEME_ROOT/palette.json")" = '#202020'
 test "$(jq -r .surface0 "$LIVARA_THEME_ROOT/palette.json")" = '#303030'
 test "$(jq -r .surface1 "$LIVARA_THEME_ROOT/palette.json")" = '#404040'
 [[ ! -e "$LIVARA_THEME_ROOT/wezterm/Ambxst.toml" ]]
 [[ ! -e "$HOME/.config/nvim/lua/matugen_colors.lua" ]]
 
-cp "$LIVARA_THEME_ROOT/palette.dark.json" "$tmp/previous.json"
+cp "$LIVARA_THEME_ROOT/palette.wallpaper.json" "$tmp/previous.json"
 printf '{"primary":"not-a-color"}\n' > "$XDG_CACHE_HOME/ambxst/colors.json"
 if bash "$bridge"; then
   echo 'invalid palette unexpectedly accepted' >&2
   exit 1
 fi
-cmp -s "$tmp/previous.json" "$LIVARA_THEME_ROOT/palette.dark.json"
+cmp -s "$tmp/previous.json" "$LIVARA_THEME_ROOT/palette.wallpaper.json"
 
 rm -f "$XDG_CACHE_HOME/ambxst/colors.json"
 if LIVARA_REQUIRE_AMBXST=1 bash "$bridge"; then

@@ -5,7 +5,13 @@ XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 source_file="${AMBXST_COLORS_FILE:-$XDG_CACHE_HOME/ambxst/colors.json}"
 theme_root="${LIVARA_THEME_ROOT:-$XDG_STATE_HOME/livara/theme}"
-variant=dark
+# Neutral default variant: wallpaper-derived hues are not a light/dark binary.
+variant="${LIVARA_PALETTE_VARIANT:-wallpaper}"
+# Guard the variant name so palette.$variant.json cannot escape theme_root.
+if [[ ! "$variant" =~ ^[a-zA-Z0-9_.-]+$ ]]; then
+  printf 'Invalid palette variant: %s\n' "$variant" >&2
+  exit 2
+fi
 
 lock_file="${LIVARA_LOCK_FILE:-$XDG_STATE_HOME/livara/theme-sync.lock}"
 if [[ "${LIVARA_LOCK_HELD:-0}" != 1 ]]; then
@@ -15,13 +21,6 @@ if [[ "${LIVARA_LOCK_HELD:-0}" != 1 ]]; then
     printf 'theme synchronization already running; skipping Ambxst palette bridge\n' >&2
     exit 0
   fi
-fi
-
-# Ambxst/Livara is dark-only. Do not allow stale environment values or manual
-# callers to activate palette.light.json.
-if [[ "${LIVARA_PALETTE_VARIANT:-dark}" != dark ]]; then
-  printf 'Livara supports only the dark palette variant\n' >&2
-  exit 2
 fi
 if [[ ! -s "$source_file" ]]; then
   if [[ "${LIVARA_REQUIRE_AMBXST:-0}" == 1 ]]; then
