@@ -26,8 +26,9 @@ let
     text = ''
       set -Eeuo pipefail
 
-      # Livara is intentionally dark-only. Ignore stale light-mode callers so
-      # a previous variant can never switch the desktop back to light mode.
+      # Wallpaper-derived variants are arbitrary-hue: the bridge validates every
+      # required semantic role and publishes palette.json, so no variant name
+      # branch can force light mode back onto the desktop.
       lock_file="''${LIVARA_LOCK_FILE:-''${XDG_STATE_HOME:-$HOME/.local/state}/livara/theme-sync.lock}"
       mkdir -p "$(dirname "$lock_file")"
       exec 9>"$lock_file"
@@ -121,7 +122,11 @@ in
     LIVARA_THEME_ROOT="${themeRoot}" \
     LIVARA_DEFAULT_PALETTE="${themeRoot}/bootstrap.json" \
     LIVARA_REQUIRE_AMBXST=0 \
-    $DRY_RUN_CMD "${syncAllThemes}/bin/sync-all-livara-themes" || true
+    $DRY_RUN_CMD "${syncAllThemes}/bin/sync-all-livara-themes"; theme_sync_status=$?
+    if [ "$theme_sync_status" -ne 0 ]; then
+      printf 'livara theme sync failed with status %s (see %s/livara/logs/theme-sync.log)\n' "$theme_sync_status" "${config.xdg.stateHome}" >&2
+      exit "$theme_sync_status"
+    fi
   '';
 
   home.packages = [
