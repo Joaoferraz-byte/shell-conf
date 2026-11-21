@@ -69,7 +69,6 @@ grep -q -- '--window-bg-color: #111318;' "$config_home/gtk-4.0/gtk.css"
 grep -q -- '--accent-color: #7bb7ff;' "$config_home/gtk-4.0/gtk.css"
 grep -q -- '--error-color:' "$config_home/gtk-4.0/gtk.css"
 grep -q 'gtk-theme-name=Adwaita' "$config_home/gtk-3.0/settings.ini"
-grep -q 'gtk-interface-color-scheme=dark' "$config_home/gtk-4.0/settings.ini"
 [[ -s "$config_home/com.github.johnfactotum.Foliate/themes/Livara.json" ]]
 jq -e '.light.fg == "#eef2f7" and .dark.bg == "#111318"' "$config_home/com.github.johnfactotum.Foliate/themes/Livara.json" >/dev/null
 grep -q '^ApplicationTheme=livara$' "$root/data/FreesmLauncher/freesmlauncher.cfg"
@@ -120,7 +119,6 @@ grep -q 'livara.gpl' "$config_home/xournalpp/settings.xml"
 [[ ! -e "$config_home/Hydra/themes/Livara-local/theme.css" ]]
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-local/theme.css" ]]
 grep -q 'Settings > Appearance' "$state_home/livara/theme/hydra-export/themes/Livara-local/README.txt"
-grep -q 'gtk-application-prefer-dark-theme=true' "$config_home/gtk-3.0/settings.ini"
 printf '%s\n' 'variant-agnostic theme contract passed'
 ! jq -e '.applications[] | select(.name == "Hydra Launcher" and .submissionReady == true)' "$state_home/livara/theme/applied-applications.json" >/dev/null
 printf '%s\n' 'local contract passed'

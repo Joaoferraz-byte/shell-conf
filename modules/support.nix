@@ -28,7 +28,7 @@ let
 
       # Wallpaper-derived variants are arbitrary-hue: the bridge validates every
       # required semantic role and publishes palette.json, so no variant name
-      # branch can force light mode back onto the desktop.
+      # branch can impose a fixed appearance on the desktop.
       lock_file="''${LIVARA_LOCK_FILE:-''${XDG_STATE_HOME:-$HOME/.local/state}/livara/theme-sync.lock}"
       mkdir -p "$(dirname "$lock_file")"
       exec 9>"$lock_file"
@@ -230,7 +230,7 @@ in
     iconTheme = "Livara-Kora";
     adapters = [
       "${shellName} palette: Fastfetch/btop/WezTerm and documented application adapters"
-      "GTK3/GTK4 CSS and dark/light preferences; native libadwaita/Qt toolkit behavior remains toolkit-owned"
+      "GTK3/GTK4 CSS and toolkit preferences; native libadwaita/Qt toolkit behavior remains toolkit-owned"
       "Firefox/Zen userChrome contracts"
       "Nixvim Markdown, Mermaid, LaTeX and Xournal++ workflows"
       "Freesm Launcher"
@@ -246,7 +246,7 @@ in
     if [ ! -s "$theme_root/bootstrap.json" ]; then
       install -Dm0644 "${bootstrapPalette}" "$theme_root/bootstrap.json"
     fi
-    for palette in palette.json palette.dark.json; do
+    for palette in palette.json; do
       if [ ! -s "$theme_root/$palette" ]; then
         cp -f "$theme_root/bootstrap.json" "$theme_root/$palette"
       fi

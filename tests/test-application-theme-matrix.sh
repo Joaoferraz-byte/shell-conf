@@ -98,10 +98,10 @@ check "GTK3 gtk.css background uses surface role" \
   grep -q 'background-color: #23233e;' "$XDG_CONFIG_HOME/gtk-3.0/gtk.css"
 check "GTK4 accent uses primary role (#8a2be2)" \
   grep -q -- '--accent-color: #8a2be2;' "$XDG_CONFIG_HOME/gtk-4.0/gtk.css"
-check "GTK3 dark preference declared" \
-  grep -q 'gtk-application-prefer-dark-theme=true' "$XDG_CONFIG_HOME/gtk-3.0/settings.ini"
-check "GTK4 dark interface scheme declared" \
-  grep -q 'gtk-interface-color-scheme=dark' "$XDG_CONFIG_HOME/gtk-4.0/settings.ini"
+check "GTK3 settings.ini has no dark preference" \
+  not_contains 'gtk-application-prefer-dark-theme' "$XDG_CONFIG_HOME/gtk-3.0/settings.ini"
+check "GTK4 settings.ini has no dark interface scheme" \
+  not_contains 'gtk-interface-color-scheme' "$XDG_CONFIG_HOME/gtk-4.0/settings.ini"
 
 # --- Firefox / Zen browser chrome -------------------------------------------
 # Input: palette.wallpaper.json browser_* roles.
