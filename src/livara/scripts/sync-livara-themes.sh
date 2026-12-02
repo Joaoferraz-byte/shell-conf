@@ -817,6 +817,7 @@ EOF
         -e 's|<property name="menubarVisible" value="[^"]*"/>|<property name="menubarVisible" value="false"/>|' \
         -e 's|<property name="defaultViewModeAttributes" value="[^"]*"/>|<property name="defaultViewModeAttributes" value="showToolbar,showSidebar"/>|' \
         -e 's|<property name="themeVariant" value="[^"]*"/>|<property name="themeVariant" value="useSystem"/>|' \
+        -e 's|<property name="backgroundColor" value="[^"]*"/>|<property name="backgroundColor" value="4278190080"/>|' \
         "$settings_tmp"
       # Field-level merge: add adapter-owned UI properties that are absent,
       # never replacing the whole settings.xml on every activation.
@@ -825,6 +826,9 @@ EOF
       fi
       if ! grep -q 'name="themeVariant"' "$settings_tmp"; then
         sed -i '/<\/settings>/i\  <property name="themeVariant" value="useSystem"/>' "$settings_tmp"
+      fi
+      if ! grep -q 'name="backgroundColor"' "$settings_tmp"; then
+        sed -i '/<\/settings>/i\  <property name="backgroundColor" value="4278190080"/>' "$settings_tmp"
       fi
       mv -f "$settings_tmp" "$settings"
     }
