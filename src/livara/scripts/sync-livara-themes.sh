@@ -181,11 +181,30 @@ set -Eeuo pipefail
   #searchbar:focus-within {
     outline: 1px solid var(--livara-accent) !important;
   }
+  #navigator-toolbox,
+  #TabsToolbar,
+  #nav-bar,
+  #PersonalToolbar {
+    background-color: var(--livara-bg) !important;
+    color: var(--livara-text) !important;
+  }
+  #urlbar-background,
+  #searchbar {
+    background-color: var(--livara-surface) !important;
+    color: var(--livara-text) !important;
+  }
+  .tab-background[selected="true"] {
+    background-color: var(--livara-accent-container) !important;
+  }
+  .tabbrowser-tab[selected="true"] .tab-label {
+    color: var(--livara-on-accent) !important;
+  }
 }
 EOF
       local profile_chrome
       for profile_chrome in \
         "$XDG_CONFIG_HOME/mozilla/firefox/default/chrome" \
+        "$XDG_CONFIG_HOME/zen/personal/chrome" \
         "$HOME/.zen/personal/chrome"; do
         if [[ -d "$(dirname "$profile_chrome")" ]]; then
           write_atomic "$profile_chrome/livara-firefox.css" < "$browser_css"
@@ -294,15 +313,19 @@ EOF
   color: var(--sidebar-fg-color);
 }
 EOF
+      local prefer_dark=1
+      [[ "$PALETTE_VARIANT" == "light" ]] && prefer_dark=0
       write_atomic "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" <<EOF
 [Settings]
 gtk-theme-name=Adwaita
 gtk-icon-theme-name=Livara-Kora
+gtk-application-prefer-dark-theme=$prefer_dark
 EOF
       write_atomic "$XDG_CONFIG_HOME/gtk-4.0/settings.ini" <<EOF
 [Settings]
 gtk-theme-name=Adwaita
 gtk-icon-theme-name=Livara-Kora
+gtk-application-prefer-dark-theme=$prefer_dark
 EOF
       log "GTK3/GTK4 native CSS and preference files synchronized for $PALETTE_VARIANT mode"
     }
@@ -892,6 +915,7 @@ EOF
         -e 's|<property name="defaultViewModeAttributes" value="[^"]*"/>|<property name="defaultViewModeAttributes" value="showToolbar,showSidebar"/>|' \
         -e 's|<property name="themeVariant" value="[^"]*"/>|<property name="themeVariant" value="useSystem"/>|' \
         -e 's|<property name="backgroundColor" value="[^"]*"/>|<property name="backgroundColor" value="4278190080"/>|' \
+        -e 's|<property name="pageTemplate" value="[^"]*"/>|<property name="pageTemplate" value="xoj/template\&#10;copyLastPageSize=false\&#10;copyLastPageSettings=true\&#10;size=595.275591x841.889764\&#10;backgroundType=graph\&#10;backgroundTypeConfig=f1=#ffffff,af1=#ffffff\&#10;backgroundColor=#000000\&#10;"/>|' \
         "$settings_tmp"
       # Field-level merge: add adapter-owned UI properties that are absent,
       # never replacing the whole settings.xml on every activation.
