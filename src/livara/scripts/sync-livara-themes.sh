@@ -184,17 +184,22 @@ set -Eeuo pipefail
   #navigator-toolbox,
   #TabsToolbar,
   #nav-bar,
-  #PersonalToolbar {
+  #PersonalToolbar,
+  #sidebar-box,
+  #sidebar-header {
     background-color: var(--livara-bg) !important;
+    background-image: none !important;
     color: var(--livara-text) !important;
   }
   #urlbar-background,
   #searchbar {
     background-color: var(--livara-surface) !important;
+    background-image: none !important;
     color: var(--livara-text) !important;
   }
   .tab-background[selected="true"] {
     background-color: var(--livara-accent-container) !important;
+    background-image: none !important;
   }
   .tabbrowser-tab[selected="true"] .tab-label {
     color: var(--livara-on-accent) !important;
@@ -245,16 +250,18 @@ EOF
 
     sync_gtk_theme() {
       write_atomic "$XDG_CONFIG_HOME/gtk-3.0/gtk.css" <<EOF
-GtkWindow, .background {
+window, dialog, messagedialog, .background {
   background-color: $(json_color gtk_window_bg);
   color: $(json_color text);
 }
 headerbar, .titlebar, menubar, toolbar {
+  background-image: none;
   background-color: $(json_color gtk_view_bg);
   color: $(json_color text);
   border-color: $(json_color overlay0);
+  box-shadow: none;
 }
-.sidebar, .sidebar:backdrop, GtkPlacesSidebar,
+.sidebar, .sidebar:backdrop, placessidebar,
 .navigation-sidebar, .navigation-sidebar:backdrop {
   background-color: $(json_color gtk_window_bg);
   color: $(json_color text);
@@ -263,10 +270,45 @@ headerbar, .titlebar, menubar, toolbar {
   background-color: $(json_color gtk_view_bg);
   color: $(json_color text);
 }
-button, entry {
+notebook tab {
+  background-image: none;
+  background-color: $(json_color gtk_window_bg);
+  color: $(json_color subtext0);
+}
+notebook tab:checked {
+  background-color: $(json_color gtk_view_bg);
+  color: $(json_color text);
+}
+button {
+  background-image: none;
   background-color: $(json_color surface0);
   color: $(json_color text);
   border-color: $(json_color overlay0);
+  box-shadow: none;
+}
+button:hover {
+  background-image: none;
+  background-color: $(json_color surface1);
+  color: $(json_color text);
+}
+button.suggested-action {
+  background-image: none;
+  background-color: $(json_color primary);
+  color: $(json_color on_primary);
+  border-color: $(json_color primary);
+}
+button.destructive-action {
+  background-image: none;
+  background-color: $(json_color error);
+  color: $(json_color on_error);
+  border-color: $(json_color error);
+}
+entry {
+  background-image: none;
+  background-color: $(json_color surface0);
+  color: $(json_color text);
+  border-color: $(json_color overlay0);
+  caret-color: $(json_color primary);
 }
 *:selected {
   background-color: $(json_color primary);
