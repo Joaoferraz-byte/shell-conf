@@ -9,7 +9,7 @@ trap 'rm -rf "$root"' EXIT
 config_home="$root/config"
 state_home="$root/state"
 bin_dir="$root/bin"
-mkdir -p "$config_home/xournalpp" "$config_home/com.github.johnfactotum.Foliate" "$root/data/FreesmLauncher" "$bin_dir" "$state_home/livara/theme"
+mkdir -p "$config_home/xournalpp" "$config_home/com.github.johnfactotum.Foliate" "$root/data/FreesmLauncher" "$bin_dir" "$state_home/livara/theme" "$config_home/Antigravity IDE/User" "$config_home/mozilla/firefox/default"
 mkdir -p "$config_home/vesktop"
 cat > "$state_home/livara/theme/bootstrap.json" <<'EOF'
 {"base":"#111318","primary":"#7bb7ff","surface0":"#1a2029","surface1":"#242b36","secondary":"#74d7c4","text":"#eef2f7","subtext0":"#b2bdca","blue":"#7bb7ff","teal":"#70d7c3","on_primary":"#0c1420","on_secondary":"#0c1420","on_tertiary":"#0c1420","on_error":"#0c1420","red":"#f0878a","sapphire":"#9bc9ff","crust":"#07090d","mantle":"#0b0d12","overlay0":"#596575","overlay1":"#6d7a8b"}
@@ -39,8 +39,13 @@ export LIVARA_SHELL_NAME="Livara"
 bash "$sync_script" wallpaper >/dev/null
 [[ ! -e "$state_home/livara/theme/palette.light.json" ]]
 [[ -s "$state_home/livara/theme/browser/firefox.css" ]]
+[[ -s "$state_home/livara/theme/browser/firefox-content.css" ]]
+[[ -s "$config_home/mozilla/firefox/default/chrome/userChrome.css" ]]
+[[ -s "$config_home/mozilla/firefox/default/chrome/userContent.css" ]]
 grep -q -- '--livara-accent: #7bb7ff' "$state_home/livara/theme/browser/firefox.css"
 grep -q -- '--livara-on-accent: #0c1420' "$state_home/livara/theme/browser/firefox.css"
+grep -q -- '--link-color: var(--livara-link)' "$state_home/livara/theme/browser/firefox.css"
+grep -q -- '--in-content-link-color: var(--livara-link)' "$state_home/livara/theme/browser/firefox-content.css"
 grep -q '#main-window' "$state_home/livara/theme/browser/firefox.css"
 grep -q '#zen-browser-background' "$state_home/livara/theme/browser/firefox.css"
 grep -q '#zen-toolbar-background' "$state_home/livara/theme/browser/firefox.css"
@@ -74,14 +79,19 @@ jq -e '.light.fg == "#eef2f7" and .dark.bg == "#111318"' "$config_home/com.githu
 grep -q '^ApplicationTheme=livara$' "$root/data/FreesmLauncher/freesmlauncher.cfg"
 jq -e '.logColors.Message and .logColors.Fatal and .logColors.MessageHighlight' "$root/data/FreesmLauncher/themes/livara/theme.json" >/dev/null
 printf '%s\n' 'browser, GTK, Foliate, Freesm, terminal, monitor and editor theme contracts passed'
+[[ -s "$root/home/.antigravity-ide/extensions/livara.livara-dynamic-theme-1.0.0/themes/livara-dynamic-color-theme.json" ]]
+jq -e '.["workbench.colorTheme"] == "Livara Dynamic"' "$config_home/Antigravity IDE/User/settings.json" >/dev/null
+jq -e '.colors["textLink.foreground"] == "#9bc9ff"' "$root/home/.antigravity-ide/extensions/livara.livara-dynamic-theme-1.0.0/themes/livara-dynamic-color-theme.json" >/dev/null
 [[ -s "$config_home/xournalpp/palettes/livara.gpl" ]]
 grep -q '^Name: Livara$' "$config_home/xournalpp/palettes/livara.gpl"
 ! grep -Eiq '[[:space:]](Primary|Primary Container|Secondary|Tertiary|Error|Crust|Mantle)$' "$config_home/xournalpp/palettes/livara.gpl"
 awk 'NF >= 3 && $1 ~ /^[0-9]+$/ { key = $1 FS $2 FS $3; if (++seen[key] > 1) exit 1 }' "$config_home/xournalpp/palettes/livara.gpl"
 grep -q 'livara.gpl' "$config_home/xournalpp/settings.xml"
-grep -q 'name="backgroundColor" value="4278190080"' "$config_home/xournalpp/settings.xml"
-grep -q 'name="selectionBorderColor" value="4278190080"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="backgroundColor" value="4278651149"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="selectionBorderColor" value="4286298111"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="themeVariant" value="forceDark"' "$config_home/xournalpp/settings.xml"
 grep -q 'name="pageTemplate" value=' "$config_home/xournalpp/settings.xml"
+grep -q 'backgroundColor=#111318' "$config_home/xournalpp/settings.xml"
 grep -q 'name="menubarVisible" value="false"' "$config_home/xournalpp/settings.xml"
 grep -q 'name="defaultViewModeAttributes" value="showToolbar,showSidebar"' "$config_home/xournalpp/settings.xml"
 ! grep -q 'name="defaultViewModeAttributes" value="showMenubar' "$config_home/xournalpp/settings.xml"
@@ -113,7 +123,7 @@ grep -q 'name="autosaveEnabled" value="false"' "$config_home/xournalpp/settings.
 grep -q 'name="showToolbar" value="false"' "$config_home/xournalpp/settings.xml"
 # Adapter-owned properties converged (added or replaced)
 grep -q 'name="menubarVisible" value="false"' "$config_home/xournalpp/settings.xml"
-grep -q 'name="themeVariant" value="useSystem"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="themeVariant" value="forceDark"' "$config_home/xournalpp/settings.xml"
 grep -q 'name="defaultViewModeAttributes" value="showToolbar,showSidebar"' "$config_home/xournalpp/settings.xml"
 grep -q 'livara.gpl' "$config_home/xournalpp/settings.xml"
 [[ ! -e "$config_home/Hydra/themes/Livara-local/theme.css" ]]
@@ -131,8 +141,8 @@ bash "$sync_script" wallpaper >/dev/null
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/README.txt" ]]
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/screenshot.png" ]]
 jq -e '.applications[] | select(.name == "Hydra Launcher" and .submissionReady == true and .generated == true)' "$state_home/livara/theme/applied-applications.json" >/dev/null
-grep -q 'name="backgroundColor" value="4278190080"' "$config_home/xournalpp/settings.xml"
-grep -q 'name="selectionBorderColor" value="0"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="backgroundColor" value="4278651149"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="selectionBorderColor" value="4286298111"' "$config_home/xournalpp/settings.xml"
 [[ "$(grep -c 'name="colorPalette"' "$config_home/xournalpp/settings.xml")" == 1 ]]
 printf '%s\n' 'submission contract passed'
 settings_before="$(sha256sum "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/theme.css" | cut -d' ' -f1)"

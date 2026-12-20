@@ -103,6 +103,7 @@ jq -n --slurpfile c "$source_file" '
     overlay2: c("overBackground"; "outlineVariant"),
     blue: c("primary"; "blue"),
     sapphire: c("blue"; "primary"),
+    cyan: c("cyan"; "secondary"),
     teal: c("secondary"; "cyan"),
     green: c("green"; "secondary"),
     yellow: c("yellow"; "tertiary"),
@@ -142,10 +143,12 @@ jq -n --slurpfile c "$source_file" '
     browser_text: c("overBackground"; "white"),
     browser_muted: c("outline"; "outlineVariant"),
     browser_border: c("outlineVariant"; "outline"),
+    browser_link: c("blue"; "primary"),
+    browser_link_visited: c("tertiary"; "magenta"),
     niri_active_border: c("primary"; "blue"),
     niri_inactive_border: c("outline"; "outlineVariant"),
     xournal_canvas: c("surfaceContainerLowest"; "surfaceContainer"),
-    xournal_grid: c("outline"; "outlineVariant"),
+    xournal_grid: c("outlineVariant"; "outline"),
     xournal_selection: c("primary"; "blue")
   }
 ' > "$tmpdir/palette.$variant.json"

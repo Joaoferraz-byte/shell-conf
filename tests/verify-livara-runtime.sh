@@ -64,8 +64,8 @@ else
     fi
     contains 'name="colorPalette"' "$settings" && contains 'livara.gpl' "$settings" \
       && pass "Livara palette selected: $settings" || fail "Livara palette is not selected: $settings"
-    grep -Eq 'name="themeVariant" value="useSystem"' "$settings" \
-      && pass "Xournal++ follows the system GTK appearance: $settings" || fail "Xournal++ is not using the system appearance: $settings"
+    grep -Eq 'name="themeVariant" value="(forceDark|forceLight)"' "$settings" \
+      && pass "Xournal++ sets deterministic themeVariant: $settings" || fail "Xournal++ themeVariant is not configured: $settings"
     grep -Eq 'name="backgroundColor" value="[0-9]+"' "$settings" \
       && pass "external canvas has a valid ARGB color: $settings" || fail "external canvas value is invalid: $settings"
     grep -Eq 'name="selectionBorderColor" value="[0-9]+"' "$settings" \
@@ -79,8 +79,8 @@ else
     else
       warn "pageTemplate backgroundTypeConfig was not found: $settings"
     fi
-    contains 'backgroundColor=#000000' "$settings" \
-      && pass "journal page background is preserved: $settings" || fail "journal page background is not preserved: $settings"
+    grep -Eq 'name="pageTemplate"[^>]*value="[^"]*backgroundColor=#[0-9A-Fa-f]{6}' "$settings" \
+      && pass "journal page background is configured: $settings" || fail "journal page background is not configured: $settings"
     palette="$(dirname "$settings")/palettes/livara.gpl"
     if [[ -s "$palette" ]] && awk 'NF >= 3 && $1 ~ /^[0-9]+$/ { key = $1 FS $2 FS $3; if (++seen[key] > 1) duplicate = 1 } END { exit duplicate }' "$palette"; then
       pass "Xournal++ palette has unique RGB entries: $palette"

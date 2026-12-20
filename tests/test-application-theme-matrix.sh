@@ -51,7 +51,9 @@ mkdir -p \
   "$XDG_CONFIG_HOME/gtk-4.0" \
   "$XDG_CONFIG_HOME/nvim/lua" \
   "$XDG_CONFIG_HOME/wezterm/colors" \
-  "$XDG_CONFIG_HOME/btop/themes"
+  "$XDG_CONFIG_HOME/btop/themes" \
+  "$XDG_CONFIG_HOME/Antigravity IDE/User" \
+  "$XDG_CONFIG_HOME/mozilla/firefox/default"
 
 pass=0
 fail=0
@@ -98,10 +100,10 @@ check "GTK3 gtk.css background uses surface role" \
   grep -q 'background-color: #23233e;' "$XDG_CONFIG_HOME/gtk-3.0/gtk.css"
 check "GTK4 accent uses primary role (#8a2be2)" \
   grep -q -- '--accent-color: #8a2be2;' "$XDG_CONFIG_HOME/gtk-4.0/gtk.css"
-check "GTK3 settings.ini has no dark preference" \
-  not_contains 'gtk-application-prefer-dark-theme' "$XDG_CONFIG_HOME/gtk-3.0/settings.ini"
-check "GTK4 settings.ini has no dark interface scheme" \
-  not_contains 'gtk-interface-color-scheme' "$XDG_CONFIG_HOME/gtk-4.0/settings.ini"
+check "GTK3 settings.ini enables dark preference for wallpaper theme" \
+  grep -q 'gtk-application-prefer-dark-theme=1' "$XDG_CONFIG_HOME/gtk-3.0/settings.ini"
+check "GTK4 settings.ini enables dark preference for wallpaper theme" \
+  grep -q 'gtk-application-prefer-dark-theme=1' "$XDG_CONFIG_HOME/gtk-4.0/settings.ini"
 
 # --- Firefox / Zen browser chrome -------------------------------------------
 # Input: palette.wallpaper.json browser_* roles.
@@ -119,6 +121,14 @@ check "Browser CSS targets native Zen chrome" \
 check "Browser CSS has no per-widget background rule" \
   not_contains '^[[:space:]]+background: var\(--livara-surface\)' \
     "$LIVARA_THEME_ROOT/browser/firefox.css"
+check "Browser userContent CSS generated for about pages and links" \
+  grep -q -- '--in-content-link-color: var(--livara-link)' \
+    "$XDG_CONFIG_HOME/mozilla/firefox/default/chrome/userContent.css"
+
+check "Antigravity IDE theme extension generated" \
+  test -s "$HOME/.antigravity-ide/extensions/livara.livara-dynamic-theme-1.0.0/themes/livara-dynamic-color-theme.json"
+check "Antigravity IDE settings selects Livara Dynamic" \
+  jq -e '.["workbench.colorTheme"] == "Livara Dynamic"' "$XDG_CONFIG_HOME/Antigravity IDE/User/settings.json" >/dev/null
 
 # --- WezTerm ----------------------------------------------------------------
 # Input: palette.wallpaper.json text, base, primary, surface1, red, etc.
