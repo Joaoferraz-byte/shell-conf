@@ -212,7 +212,7 @@ EOF
         "$XDG_CONFIG_HOME/zen/personal/chrome" \
         "$HOME/.zen/personal/chrome"; do
         if [[ -d "$(dirname "$profile_chrome")" ]]; then
-          write_atomic "$profile_chrome/livara-firefox.css" < "$browser_css"
+          write_atomic "$profile_chrome/userChrome.css" < "$browser_css"
         fi
       done
     }
@@ -369,6 +369,7 @@ gtk-theme-name=Adwaita
 gtk-icon-theme-name=Livara-Kora
 gtk-application-prefer-dark-theme=$prefer_dark
 EOF
+      systemctl --user try-restart polkit-gnome-authentication-agent-1.service >/dev/null 2>&1 || true
       log "GTK3/GTK4 native CSS and preference files synchronized for $PALETTE_VARIANT mode"
     }
 
