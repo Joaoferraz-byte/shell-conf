@@ -1540,12 +1540,10 @@ CFG
       local root="$1"
       local palette="$root/palettes/$XOURNAL_PALETTE_NAME"
       local palette_tmp
-      local canvas_hex page_bg_hex grid_major_hex grid_minor_hex sel_hex marker_hex active_sel_hex fg_hex yellow_hex
+      local canvas_hex page_bg_hex sel_hex marker_hex active_sel_hex fg_hex yellow_hex
       local canvas_argb sel_argb marker_argb active_sel_argb recolor_dark_argb recolor_light_argb theme_variant page_bg_argb fg_argb yellow_argb
       canvas_hex="$(json_color xournal_canvas crust)"
       page_bg_hex="$(json_color base)"
-      grid_major_hex="$(json_color xournal_grid overlay0)"
-      grid_minor_hex="$(json_color surface1 surface0)"
       sel_hex="$(json_color xournal_selection primary)"
       marker_hex="$(json_color secondary primary)"
       active_sel_hex="$(json_color tertiary primary)"
@@ -1607,7 +1605,7 @@ CFG
       mv -f "$palette_tmp" "$palette"
 
       local settings="$root/settings.xml"
-      local page_tpl="xoj/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=true&#10;size=595.275591x841.889764&#10;backgroundType=graph&#10;backgroundTypeConfig=f1=${grid_major_hex},af1=${grid_minor_hex}&#10;backgroundColor=${page_bg_hex}&#10;"
+      local page_tpl="xoj/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=true&#10;size=595.275591x841.889764&#10;backgroundType=graph&#10;backgroundTypeConfig=f1=#ffffff,af1=#ffffff&#10;backgroundColor=${page_bg_hex}&#10;"
       local page_tpl_sed="${page_tpl//&/\\&}"
       if [[ ! -e "$settings" ]]; then
         write_atomic "$settings" <<EOF
