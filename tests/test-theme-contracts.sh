@@ -131,7 +131,7 @@ bash "$sync_script" wallpaper >/dev/null
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/README.txt" ]]
 [[ -s "$state_home/livara/theme/hydra-export/themes/Livara-ABC123/screenshot.png" ]]
 jq -e '.applications[] | select(.name == "Hydra Launcher" and .submissionReady == true and .generated == true)' "$state_home/livara/theme/applied-applications.json" >/dev/null
-grep -q 'name="backgroundColor" value="0"' "$config_home/xournalpp/settings.xml"
+grep -q 'name="backgroundColor" value="4278190080"' "$config_home/xournalpp/settings.xml"
 grep -q 'name="selectionBorderColor" value="0"' "$config_home/xournalpp/settings.xml"
 [[ "$(grep -c 'name="colorPalette"' "$config_home/xournalpp/settings.xml")" == 1 ]]
 printf '%s\n' 'submission contract passed'
