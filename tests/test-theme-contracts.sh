@@ -92,6 +92,7 @@ grep -q 'name="selectionBorderColor" value="4286298111"' "$config_home/xournalpp
 grep -q 'name="themeVariant" value="forceDark"' "$config_home/xournalpp/settings.xml"
 grep -q 'name="pageTemplate" value=' "$config_home/xournalpp/settings.xml"
 grep -q 'backgroundColor=#111318' "$config_home/xournalpp/settings.xml"
+! grep -q 'value="xoj/template<property' "$config_home/xournalpp/settings.xml"
 grep -q 'name="menubarVisible" value="false"' "$config_home/xournalpp/settings.xml"
 grep -q 'name="defaultViewModeAttributes" value="showToolbar,showSidebar"' "$config_home/xournalpp/settings.xml"
 ! grep -q 'name="defaultViewModeAttributes" value="showMenubar' "$config_home/xournalpp/settings.xml"

@@ -1608,6 +1608,7 @@ CFG
 
       local settings="$root/settings.xml"
       local page_tpl="xoj/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=true&#10;size=595.275591x841.889764&#10;backgroundType=graph&#10;backgroundTypeConfig=f1=${grid_major_hex},af1=${grid_minor_hex}&#10;backgroundColor=${page_bg_hex}&#10;"
+      local page_tpl_sed="${page_tpl//&/\\&}"
       if [[ ! -e "$settings" ]]; then
         write_atomic "$settings" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1649,7 +1650,7 @@ EOF
         -e "s|<property name=\"activeSelectionColor\" value=\"[^\"]*\"/>|<property name=\"activeSelectionColor\" value=\"$active_sel_argb\"/>|" \
         -e "s|<property name=\"recolor.dark\" value=\"[^\"]*\"/>|<property name=\"recolor.dark\" value=\"$recolor_dark_argb\"/>|" \
         -e "s|<property name=\"recolor.light\" value=\"[^\"]*\"/>|<property name=\"recolor.light\" value=\"$recolor_light_argb\"/>|" \
-        -e "s|<property name=\"pageTemplate\" value=\"[^\"]*\"/>|<property name=\"pageTemplate\" value=\"$page_tpl\"/>|" \
+        -e "s|<property name=\"pageTemplate\" value=\"[^\"]*\"/>|<property name=\"pageTemplate\" value=\"$page_tpl_sed\"/>|" \
         -e "s|<attribute name=\"color00\" type=\"hex\" value=\"[^\"]*\"/>|<attribute name=\"color00\" type=\"hex\" value=\"$page_bg_argb\"/>|" \
         "$settings_tmp"
       awk -v fg="$fg_argb" -v hl="$yellow_argb" '
